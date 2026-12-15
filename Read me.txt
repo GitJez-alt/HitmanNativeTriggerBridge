@@ -1,0 +1,89 @@
+HITMAN Native DualSense Adaptive Triggers
+Version 0.3 (Beta)
+=======================================
+
+ABOUT
+Restores weapon-specific DualSense adaptive trigger effects to the Steam
+version of HITMAN World of Assassination. The mod reads IO Interactive's
+original effect parameters from the live Glacier engine weapon configuration
+and sends the supported effects through the game's existing Sony controller
+library. No DSX, custom resistance profiles or intentional gameplay changes
+are required.
+
+The original effect values are retained; the PC activation and reset logic
+has been reconstructed rather than ported from the PS5 version. Exact PS5
+behavior has not been independently confirmed.
+
+FEATURES
+- Weapon-specific R2 resistance and automatic-fire trigger effects.
+- Original loaded and empty-magazine effects, where supported.
+- Adaptive triggers while aiming or firing from the hip.
+- Trigger reset when holstering, pausing, changing scenes or losing focus.
+- Uses the game's existing controller connection rather than opening another.
+- No edits to game executables, archives or controller bindings.
+
+REQUIREMENTS
+- Steam version of HITMAN World of Assassination, tested on 3.300.1.0.
+- ZHMModSDK 4.2.1, matching the 11 December 2026 build:
+  https://github.com/OrfeasZ/ZHMModSDK
+- One Sony DualSense controller connected via USB.
+- Steam Input disabled for HITMAN.
+- Close DSX, DS4Windows and competing controller effect software.
+
+IMPORTANT: This beta checks the exact game, Sony library and SDK binaries.
+Other builds, even with the same version number, may not work. It will
+refuse to activate on an unrecognized build. Do not bypass the checks.
+
+INSTALLATION
+1. Close HITMAN and install the matching ZHMModSDK according to its
+   installation instructions.
+2. Extract the downloaded mod ZIP and locate HitmanNativeTriggerBridge.dll.
+3. In Steam, right-click HITMAN > Manage > Browse local files.
+4. Copy HitmanNativeTriggerBridge.dll into the Retail\mods folder.
+   Create the mods folder if needed.
+5. Back up Retail\mods.ini, open it in a text editor and add the following
+   section on its own line (if it is not already present):
+
+   [hitmannativetriggerbridge]
+
+   Save the file, retaining your existing entries.
+6. In Steam, right-click HITMAN > Properties > Controller and select
+   Disable Steam Input for this game.
+7. Plug in your DualSense using a USB data cable and launch HITMAN.
+8. Draw a firearm in a mission. Gently test R2 when aiming and when not
+   holding L2. Different weapons may use different original effects.
+
+WIRELESS SUPPORT
+Standard Bluetooth is not supported by this version of the mod.
+Wireless USB-emulating adapters such as GuliKit Goku 2 (native DualSense
+mode) or DS5Dongle (Raspberry Pi Pico 2 W) may work, but have not been
+tested with this mod. USB is the confirmed connection method.
+
+TROUBLESHOOTING
+- Check the DLL is in Retail\mods and the section above is in mods.ini.
+- Confirm Steam Input is disabled and the controller is connected by USB.
+- Ensure you have the matching SDK and game build.
+- If effects do not work, check %TEMP%\HitmanNativeTriggerBridge.txt.
+  Open Windows File Explorer and paste that path into the address bar.
+  Share the log when reporting an issue, after reviewing its contents.
+- Ctrl+F10 while the game has focus disables the mod for the rest of the
+  session. If unexpected resistance persists, stop pressing the trigger
+  and unplug the controller. Abnormal shutdowns cannot guarantee a reset.
+- A small number of original configurations use unsupported effect values;
+  the mod skips them rather than altering those values.
+- Game and SDK updates may require an updated mod.
+
+UNINSTALLATION
+Close HITMAN. Delete HitmanNativeTriggerBridge.dll from Retail\mods
+and remove [hitmannativetriggerbridge] from Retail\mods.ini. Leave other
+mods, SDK files and original game files in place.
+
+CREDITS
+IO Interactive - HITMAN, Glacier and the original effect parameters.
+OrfeasZ and the ZHMModSDK contributors - SDK and modding tools.
+Sony Interactive Entertainment - DualSense hardware and controller API.
+Developed with assistance from ChatGPT and player testing.
+
+This is an unofficial fan-made mod, not affiliated with IO Interactive or
+Sony. The corresponding mod source and build scripts are provided
+separately. The SDK is a separate dependency.
