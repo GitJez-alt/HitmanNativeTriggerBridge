@@ -1,0 +1,26 @@
+cmake_minimum_required(VERSION 3.24)
+project(HitmanNativeTriggerBridge LANGUAGES CXX)
+if(NOT MSVC OR NOT CMAKE_SIZEOF_VOID_P EQUAL 8)
+  message(FATAL_ERROR "Build with MSVC x64 on Windows.")
+endif()
+set(ZHM_SDK_DIR "${CMAKE_SOURCE_DIR}/sdk" CACHE PATH "Extracted DevPkg-ZHMModSDK directory")
+if(NOT EXISTS "${ZHM_SDK_DIR}/include/IPluginInterface.h")
+  message(FATAL_ERROR "Missing SDK development package")
+endif()
+add_subdirectory("${ZHM_SDK_DIR}" "${CMAKE_BINARY_DIR}/sdk")
+include(FetchContent)
+set(DXHEADERS_BUILD_TEST OFF CACHE BOOL "" FORCE)
+set(DXHEADERS_BUILD_GOOGLE_TEST OFF CACHE BOOL "" FORCE)
+FetchContent_Declare(dxheaders
+  URL https://github.com/microsoft/DirectX-Headers/archive/refs/tags/v1.616.0.zip
+  DOWNLOAD_EXTRACT_TIMESTAMP TRUE
+)
+FetchContent_MakeAvailable(dxheaders)
+add_library(HitmanNativeTriggerBridge SHARED NativeTriggerBridge.cpp)
+target_compile_features(HitmanNativeTriggerBridge PRIVATE cxx_std_23)
+target_compile_options(HitmanNativeTriggerBridge PRIVATE /bigobj /utf-8 /permissive- /Zc:__cplusplus)
+target_link_libraries(HitmanNativeTriggerBridge PRIVATE ZHMModSDK Microsoft::DirectX-Headers version bcrypt)
+
+add_executable(CodecTest CodecTest.cpp)
+target_compile_features(CodecTest PRIVATE cxx_std_20)
+target_compile_options(CodecTest PRIVATE /UNDEBUG)
